@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>REAKTOR · vinculando Instagram</title>
+<body style="background:#0a0f0c;color:#dee8e1;font:18px Bahnschrift,Segoe UI,sans-serif;display:grid;place-items:center;height:90vh">
+<div style="text-align:center"><h1 style="color:#ffd23c">Volviendo a REAKTOR…</h1>
+<p id="m">Esta página solo pasa el permiso de Instagram al programa en tu propio PC (127.0.0.1). No guarda nada.</p></div>
+<script>
+// El estado lleva el puerto local del programa: «aleatorio~puerto». Solo se reenvía a 127.0.0.1.
+(function () {
+  var q = new URLSearchParams(location.search);
+  var estado = q.get("state") || "";
+  var puerto = estado.split("~")[1] || "";
+  if (!/^\d{4,5}$/.test(puerto)) {
+    document.getElementById("m").textContent = "Falta el puerto del programa: vuelve a pulsar «Conectar» en REAKTOR.";
+    return;
+  }
+  var salida = new URLSearchParams();
+  ["code", "state", "error", "error_reason", "error_description"].forEach(function (k) {
+    if (q.get(k)) salida.set(k, k === "code" ? q.get(k).replace(/#_$/, "") : q.get(k));
+  });
+  location.replace("http://127.0.0.1:" + puerto + "/callback?" + salida.toString());
+})();
+</script>
+</body>
+</html>
